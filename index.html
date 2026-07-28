@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Despegar.com.co | Vuelos, Hoteles, Paquetes y más</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#333;}
+
+  /* TOP BAR */
+  .top-bar{background:#fff;border-bottom:1px solid #e8e8e8;padding:8px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .top-bar-logo{display:flex;align-items:center;gap:8px;}
+  .top-bar-logo svg{width:120px;}
+  .top-bar-links{display:flex;align-items:center;gap:18px;font-size:12px;color:#555;}
+  .top-bar-links a{color:#555;text-decoration:none;display:flex;align-items:center;gap:4px;}
+  .top-bar-links a:hover{color:#6C3B9B;}
+  .top-bar-right{display:flex;align-items:center;gap:14px;}
+  .top-bar-right a{color:#555;text-decoration:none;font-size:12px;display:flex;align-items:center;gap:4px;}
+  .btn-cart{background:none;border:none;cursor:pointer;color:#555;font-size:12px;display:flex;align-items:center;gap:4px;}
+
+  /* NAV TABS */
+  .nav-tabs{background:#fff;border-bottom:1px solid #e8e8e8;padding:0 20px;display:flex;align-items:center;gap:0;overflow-x:auto;}
+  .nav-tab{padding:14px 16px;font-size:13px;font-weight:500;color:#555;cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;transition:color .2s;}
+  .nav-tab:hover{color:#6C3B9B;}
+  .nav-tab.active{color:#6C3B9B;border-bottom-color:#6C3B9B;font-weight:600;}
+  .nav-tab .tab-icon{font-size:16px;}
+
+  /* SEARCH HERO */
+  .search-hero{background:linear-gradient(135deg,#4A1B7B 0%,#6C3B9B 50%,#8B5CB8 100%);padding:32px 20px 40px;}
+  .search-box{background:#fff;border-radius:12px;padding:24px;max-width:900px;margin:0 auto;box-shadow:0 8px 32px rgba(0,0,0,0.2);}
+  .search-title{font-size:20px;font-weight:700;color:#333;margin-bottom:16px;}
+  .search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
+  .search-field{flex:1;min-width:140px;}
+  .search-field label{display:block;font-size:11px;color:#888;margin-bottom:4px;font-weight:500;}
+  .search-field input,.search-field select{width:100%;border:1px solid #ddd;border-radius:8px;padding:11px 12px;font-size:14px;color:#333;outline:none;transition:border .2s;background:#fff;}
+  .search-field input:focus,.search-field select:focus{border-color:#6C3B9B;}
+  .search-field.swap-wrap{position:relative;display:flex;align-items:flex-end;gap:10px;flex:2;}
+  .swap-btn{background:#6C3B9B;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-bottom:1px;align-self:flex-end;}
+  .btn-buscar{background:#FF5A00;color:#fff;border:none;border-radius:8px;padding:12px 28px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:background .2s;}
+  .btn-buscar:hover{background:#e04e00;}
+  .type-row{display:flex;gap:16px;margin-bottom:16px;}
+  .type-opt{display:flex;align-items:center;gap:6px;font-size:13px;color:#555;cursor:pointer;}
+  .type-opt input[type=radio]{accent-color:#6C3B9B;}
+
+  /* BANNER */
+  .banner-wrap{max-width:900px;margin:0 auto;padding:20px 0 0;}
+  .banner{background:linear-gradient(90deg,#1a1a2e 0%,#4A1B7B 60%,#6C3B9B 100%);border-radius:12px;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;color:#fff;overflow:hidden;position:relative;}
+  .banner-text{z-index:1;}
+  .banner-title{font-size:28px;font-weight:900;letter-spacing:-0.5px;}
+  .banner-title span{color:#FF5A00;}
+  .banner-icons{display:flex;gap:12px;margin-top:10px;font-size:22px;}
+  .banner-tags{display:flex;gap:16px;margin-top:12px;font-size:11px;font-weight:600;opacity:0.85;}
+  .banner-img{font-size:80px;opacity:0.15;position:absolute;right:20px;}
+
+  /* PROMO CARDS */
+  .section{padding:24px 20px;max-width:940px;margin:0 auto;}
+  .promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .promo-card{background:#fff;border-radius:10px;padding:16px;display:flex;align-items:flex-start;gap:12px;box-shadow:0 1px 6px rgba(0,0,0,0.07);}
+  .promo-icon{font-size:28px;flex-shrink:0;}
+  .promo-card h4{font-size:13px;font-weight:700;color:#333;margin-bottom:3px;}
+  .promo-card p{font-size:12px;color:#777;line-height:1.4;}
+
+  /* SECTION TITLE */
+  .sec-title{font-size:20px;font-weight:700;color:#1a1a2e;margin-bottom:16px;}
+  .sec-title span{color:#6C3B9B;}
+
+  /* TABS BAR */
+  .tabs-bar{display:flex;gap:0;border-bottom:2px solid #eee;margin-bottom:16px;}
+  .tab-opt{padding:10px 20px;font-size:13px;font-weight:600;color:#888;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;}
+  .tab-opt.active{color:#6C3B9B;border-bottom-color:#6C3B9B;}
+
+  /* VUELOS TABLE */
+  .vuelos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .vuelo-card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,0.07);cursor:pointer;transition:box-shadow .2s;}
+  .vuelo-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.12);}
+  .vuelo-dest{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:4px;}
+  .vuelo-tipo{font-size:11px;color:#999;margin-bottom:8px;}
+  .vuelo-logo{font-size:18px;margin-bottom:4px;}
+  .vuelo-desde{font-size:11px;color:#888;margin-bottom:2px;}
+  .vuelo-precio{font-size:18px;font-weight:800;color:#6C3B9B;}
+  .vuelo-precio span{font-size:11px;font-weight:400;color:#888;}
+
+  /* PAQUETES */
+  .paquetes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .pkg-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,0.07);cursor:pointer;transition:box-shadow .2s;}
+  .pkg-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.13);}
+  .pkg-img{height:130px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;}
+  .pkg-badge{position:absolute;top:8px;left:8px;background:#FF5A00;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;}
+  .pkg-body{padding:12px;}
+  .pkg-dest{font-size:13px;font-weight:700;color:#1a1a2e;}
+  .pkg-info{font-size:11px;color:#888;margin-top:2px;}
+  .pkg-price{font-size:16px;font-weight:800;color:#6C3B9B;margin-top:8px;}
+  .pkg-price span{font-size:11px;font-weight:400;color:#888;}
+
+  /* IMG gradients per destination */
+  .img-cartagena{background:linear-gradient(160deg,#f6d365,#fda085);}
+  .img-medellin{background:linear-gradient(160deg,#a8edea,#fed6e3);}
+  .img-cancun{background:linear-gradient(160deg,#0093E9,#80D0C7);}
+  .img-miami{background:linear-gradient(160deg,#f953c6,#b91d73);}
+  .img-bogota{background:linear-gradient(160deg,#4facfe,#00f2fe);}
+  .img-smarta{background:linear-gradient(160deg,#43e97b,#38f9d7);}
+  .img-europa{background:linear-gradient(160deg,#fa709a,#fee140);}
+  .img-ny{background:linear-gradient(160deg,#a18cd1,#fbc2eb);}
+
+  /* OFERTAS */
+  .ofertas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .oferta-card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 6px rgba(0,0,0,0.07);display:flex;justify-content:space-between;align-items:center;}
+  .oferta-dest{font-size:14px;font-weight:700;color:#1a1a2e;}
+  .oferta-info{font-size:11px;color:#888;margin-top:2px;}
+  .oferta-price{text-align:right;}
+  .oferta-desde{font-size:10px;color:#888;}
+  .oferta-val{font-size:18px;font-weight:800;color:#FF5A00;}
+
+  /* FOOTER */
+  footer{background:#1a1a2e;color:#aaa;padding:40px 20px 20px;margin-top:40px;}
+  .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:940px;margin:0 auto;}
+  .footer-col h5{color:#fff;font-size:13px;font-weight:700;margin-bottom:12px;}
+  .footer-col a{display:block;color:#aaa;text-decoration:none;font-size:12px;margin-bottom:7px;}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{border-top:1px solid #333;margin-top:30px;padding-top:16px;text-align:center;font-size:11px;color:#666;max-width:940px;margin:30px auto 0;}
+
+  /* MODAL */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center;}
+  .modal-overlay.show{display:flex;}
+  .modal{background:#fff;border-radius:16px;padding:32px;width:340px;text-align:center;position:relative;}
+  .modal-flag{font-size:48px;margin-bottom:12px;}
+  .modal h3{font-size:18px;font-weight:700;color:#333;margin-bottom:6px;}
+  .modal p{font-size:13px;color:#777;margin-bottom:20px;}
+  .modal-btns{display:flex;flex-direction:column;gap:10px;}
+  .btn-outline{border:1.5px solid #6C3B9B;color:#6C3B9B;background:#fff;border-radius:8px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;}
+  .btn-purple{background:#6C3B9B;color:#fff;border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;}
+  .modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:#999;}
+
+  /* COOKIES */
+  .cookies{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;color:#ccc;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;z-index:998;font-size:12px;gap:20px;}
+  .cookies a{color:#aaa;text-decoration:underline;}
+  .cookies-accept{background:#FF5A00;color:#fff;border:none;border-radius:6px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
+
+  /* PASAPORTE */
+  .pasaporte-banner{background:linear-gradient(135deg,#6C3B9B,#4A1B7B);border-radius:12px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:24px;}
+  .pasaporte-banner h3{font-size:16px;font-weight:700;}
+  .pasaporte-banner p{font-size:12px;opacity:0.8;margin-top:3px;}
+  .btn-pasaporte{background:#FF5A00;border:none;color:#fff;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;}
+
+  @media(max-width:640px){
+    .promo-grid,.vuelos-grid,.paquetes-grid,.ofertas-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .search-row{flex-direction:column;}
+    .search-field.swap-wrap{flex-direction:column;}
+    .swap-btn{display:none;}
+    .top-bar-links{display:none;}
+    .banner-title{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- MODAL PAÍS -->
+<div class="modal-overlay show" id="modalPais">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('modalPais').classList.remove('show')">×</button>
+    <div class="modal-flag">🇨🇴</div>
+    <h3>Te encuentras navegando en<br>Despegar de Colombia</h3>
+    <p>¿Querés buscar en otro país?</p>
+    <div class="modal-btns">
+      <button class="btn-outline" onclick="document.getElementById('modalPais').classList.remove('show')">Buscar en USA</button>
+      <button class="btn-purple" onclick="document.getElementById('modalPais').classList.remove('show')">Seguir en Despegar de Colombia</button>
+    </div>
+  </div>
+</div>
+
+<!-- COOKIES -->
+<div class="cookies" id="cookieBanner">
+  <span>Utilizamos cookies para mejorar tu experiencia. Si continuás navegando, aceptás nuestra <a href="#">Política de cookies</a>.</span>
+  <button class="cookies-accept" onclick="document.getElementById('cookieBanner').style.display='none'">Entendí</button>
+</div>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-logo">
+    <svg viewBox="0 0 180 40" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="20" r="18" fill="#6C3B9B"/>
+      <text x="8" y="26" font-size="16" font-weight="900" fill="#fff" font-family="Arial">D</text>
+      <text x="38" y="26" font-size="18" font-weight="800" fill="#1a1a2e" font-family="Arial">despegar</text>
+    </svg>
+  </div>
+  <div class="top-bar-links">
+    <a href="#">📞 Para ventas 01 800 518 9327</a>
+    <a href="#">🏠 Publica tu alojamiento</a>
+    <a href="#">✈️ Mis viajes</a>
+    <a href="#">❓ Ayuda</a>
+    <a href="#">🎫 Beneficios Pasaporte</a>
+  </div>
+  <div class="top-bar-right">
+    <a href="#" style="background:#6C3B9B;color:#fff;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;">Ingresar</a>
+    <button class="btn-cart">🛒 Carrito</button>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <a class="nav-tab" href="#">✨ SOFIA</a>
+  <a class="nav-tab" href="#">🏨 Alojamientos</a>
+  <a class="nav-tab active" href="#">✈️ Vuelos</a>
+  <a class="nav-tab" href="#">📦 Paquetes</a>
+  <a class="nav-tab" href="#">🏷️ Ofertas</a>
+  <a class="nav-tab" href="#">🌍 Circuitos</a>
+  <a class="nav-tab" href="#">🎯 Actividades</a>
+  <a class="nav-tab" href="#">🚗 Autos</a>
+  <a class="nav-tab" href="#">Ver más ▾</a>
+</div>
+
+<!-- SEARCH HERO -->
+<div class="search-hero">
+  <div class="search-box">
+    <div class="search-title">Vuelos y tíquetes aéreos</div>
+    <div class="type-row">
+      <label class="type-opt"><input type="radio" name="tipo" checked> Ida y vuelta</label>
+      <label class="type-opt"><input type="radio" name="tipo"> Solo ida</label>
+      <label class="type-opt"><input type="radio" name="tipo"> Múltiples destinos</label>
+    </div>
+    <div class="search-row">
+      <div class="search-field" style="min-width:110px;max-width:130px;">
+        <label>Tipo de viaje</label>
+        <select>
+          <option>Ida y vuelta</option>
+          <option>Solo ida</option>
+        </select>
+      </div>
+      <div class="search-field swap-wrap" style="flex:2;">
+        <div style="flex:1;">
+          <label>Origen</label>
+          <input type="text" placeholder="Ciudad o aeropuerto" id="origen">
+        </div>
+        <button class="swap-btn" onclick="swapCities()">⇄</button>
+        <div style="flex:1;">
+          <label>Destino</label>
+          <input type="text" placeholder="Ciudad o aeropuerto" id="destino">
+        </div>
+      </div>
+      <div class="search-field" style="min-width:120px;">
+        <label>Ida</label>
+        <input type="date" id="fechaIda">
+      </div>
+      <div class="search-field" style="min-width:120px;">
+        <label>Vuelta</label>
+        <input type="date" id="fechaVuelta">
+      </div>
+      <div class="search-field" style="min-width:90px;">
+        <label>Pasajeros</label>
+        <select>
+          <option>1 adulto</option>
+          <option>2 adultos</option>
+          <option>3 adultos</option>
+          <option>4 adultos</option>
+        </select>
+      </div>
+      <button class="btn-buscar" onclick="buscar()">🔍 Buscar</button>
+    </div>
+  </div>
+
+  <div class="banner-wrap">
+    <div class="banner">
+      <div class="banner-text">
+        <div class="banner-title">NO FALTA <span>NADA</span></div>
+        <div class="banner-icons">🧳 🏨 🎫 ✈️ 🚗</div>
+        <div class="banner-tags">
+          <span>3 CUOTAS SIN INTERESES</span>
+          <span>|</span>
+          <span>HOTELES PARA TODOS</span>
+          <span>|</span>
+          <span>PAQUETES: VUELO + HOTEL</span>
+          <span>|</span>
+          <span>VUELOS IMPERDIBLES</span>
+        </div>
+      </div>
+      <div class="banner-img">✈</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO CARDS -->
+<div class="section">
+  <div class="promo-grid">
+    <div class="promo-card">
+      <div class="promo-icon">💳</div>
+      <div>
+        <h4>Promos y medios de pago</h4>
+        <p>Cuotas con tarjetas, promociones bancarias y mucho más</p>
+      </div>
+    </div>
+    <div class="promo-card">
+      <div class="promo-icon">🎫</div>
+      <div>
+        <h4>Beneficios y cupones</h4>
+        <p>Acumulá puntos Pasaporte y aprovecha todos los cupones que tenemos para ti</p>
+      </div>
+    </div>
+    <div class="promo-card">
+      <div class="promo-icon">🎧</div>
+      <div>
+        <h4>Mi agente Despegar</h4>
+        <p>Compra llamando al <strong>01 800 518 9330</strong> o en alguno de nuestros canales</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PASAPORTE BANNER -->
+<div class="section" style="padding-top:0;">
+  <div class="pasaporte-banner">
+    <div>
+      <h3>🎫 Programa Pasaporte Despegar</h3>
+      <p>Acumulá puntos en cada compra y canjéalos en tus próximos viajes</p>
+    </div>
+    <button class="btn-pasaporte">Conocer más</button>
+  </div>
+</div>
+
+<!-- VUELOS BARATOS -->
+<div class="section" style="padding-top:0;">
+  <div class="sec-title">Ofertas de vuelos a los destinos más buscados</div>
+  <div class="tabs-bar">
+    <div class="tab-opt active" onclick="setTab(this,'nacionales')">Nacionales</div>
+    <div class="tab-opt" onclick="setTab(this,'internacionales')">Internacionales</div>
+  </div>
+
+  <div id="nacionales">
+    <div class="vuelos-grid">
+      <div class="vuelo-card">
+        <div class="vuelo-dest">Cartagena de Indias</div>
+        <div class="vuelo-tipo">Precio ida y vuelta por persona desde</div>
+        <div class="vuelo-logo">🛫</div>
+        <div class="vuelo-precio">$ 157.162 <span>COP</span></div>
+      </div>
+      <div class="vuelo-card">
+        <div class="vuelo-dest">Santa Marta</div>
+        <div class="vuelo-tipo">Precio ida y vuelta por persona desde</div>
+        <div class="vuelo-logo">🛫</div>
+        <div class="vuelo-precio">$ 200.185 <span>COP</span></div>
+      </div>
+      <div class="vuelo-card">
+        <div class="vuelo-dest">Medellín</div>
+        <div class="vuelo-tipo">Precio ida y vuelta por persona desde</div>
+        <div class="vuelo-logo">🛫</div>
+        <div class="vuelo-precio">$ 159.189 <span>COP</span></div>
+      </div>
+      <div class="vuelo-card">
+        <div class="vuelo-dest">Cali</div>
+        <div class="vuelo-tipo">Precio ida y vuelta por persona desde</div>
+        <div class="vuelo-logo">🛫</div>
+        <div class="vuelo-precio">$ 159.601 <span>COP</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="internacionales" style="display:none;">
+    <div class="vuelos-grid">
+      <div class="vuelo-card">
+        <div class="vuelo-dest">Miami</div>
+        <div class="vuelo-tipo">Precio ida y vuelta por persona desde</div>
+        <div class="vuelo-logo">🛫</div>
+        <div class="vuelo-precio">$ 1.245.900 <span>COP</span></div>
+      </div>
+      <div class="vuelo-card">
+        <div class="vuelo-dest">Cancún</div>
+        <div class="vuelo-tipo">Precio ida y vuelta por persona desde</div>
+        <div class="vuelo-logo">🛫</div>
+        <div class="vuelo-precio">$ 1.089.500 <span>COP</span></div>
+      </div>
+      <div class="vuelo-card">
+        <div class="vuelo-dest">Madrid</div>
+        <div class="vuelo-tipo">Precio ida y vuelta por persona desde</div>
+        <div class="vuelo-logo">🛫</div>
+        <div class="vuelo-precio">$ 2.340.000 <span>COP</span></div>
+      </div>
+      <div class="vuelo-card">
+        <div class="vuelo-dest">Nueva York</div>
+        <div class="vuelo-tipo">Precio ida y vuelta por persona desde</div>
+        <div class="vuelo-logo">🛫</div>
+        <div class="vuelo-precio">$ 1.780.000 <span>COP</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAQUETES IMPERDIBLES -->
+<div class="section" style="padding-top:0;">
+  <div class="sec-title">Paquetes imperdibles</div>
+  <div class="paquetes-grid">
+    <div class="pkg-card">
+      <div class="pkg-img img-cartagena">
+        🏖️
+        <div class="pkg-badge">Oferta imbatible</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Cartagena de Indias</div>
+        <div class="pkg-info">5 días / 4 noches · Vuelo + Hotel</div>
+        <div class="pkg-price">$ 890.000 <span>COP por persona</span></div>
+      </div>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-img img-cancun">
+        🏝️
+        <div class="pkg-badge">Todo incluido</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Cancún</div>
+        <div class="pkg-info">8 días / 7 noches · Vuelo + Hotel</div>
+        <div class="pkg-price">$ 2.450.000 <span>COP por persona</span></div>
+      </div>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-img img-medellin">
+        🌸
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Medellín</div>
+        <div class="pkg-info">4 días / 3 noches · Vuelo + Hotel</div>
+        <div class="pkg-price">$ 650.000 <span>COP por persona</span></div>
+      </div>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-img img-miami">
+        🌴
+        <div class="pkg-badge">Oferta imbatible</div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-dest">Miami</div>
+        <div class="pkg-info">6 días / 5 noches · Vuelo + Hotel</div>
+        <div class="pkg-price">$ 3.190.000 <span>COP por persona</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OFERTAS ESPECIALES -->
+<div class="section" style="padding-top:0;">
+  <div class="sec-title">Vuelos baratos desde Bogotá</div>
+  <div class="ofertas-grid">
+    <div class="oferta-card">
+      <div>
+        <div class="oferta-dest">✈ Bogotá → Cartagena</div>
+        <div class="oferta-info">Ida y vuelta · Cualquier aerolínea</div>
+      </div>
+      <div class="oferta-price">
+        <div class="oferta-desde">desde</div>
+        <div class="oferta-val">$ 157.162</div>
+      </div>
+    </div>
+    <div class="oferta-card">
+      <div>
+        <div class="oferta-dest">✈ Bogotá → Medellín</div>
+        <div class="oferta-info">Ida y vuelta · Cualquier aerolínea</div>
+      </div>
+      <div class="oferta-price">
+        <div class="oferta-desde">desde</div>
+        <div class="oferta-val">$ 159.189</div>
+      </div>
+    </div>
+    <div class="oferta-card">
+      <div>
+        <div class="oferta-dest">✈ Bogotá → Santa Marta</div>
+        <div class="oferta-info">Ida y vuelta · Cualquier aerolínea</div>
+      </div>
+      <div class="oferta-price">
+        <div class="oferta-desde">desde</div>
+        <div class="oferta-val">$ 200.185</div>
+      </div>
+    </div>
+    <div class="oferta-card">
+      <div>
+        <div class="oferta-dest">✈ Bogotá → Miami</div>
+        <div class="oferta-info">Ida y vuelta · Cualquier aerolínea</div>
+      </div>
+      <div class="oferta-price">
+        <div class="oferta-desde">desde</div>
+        <div class="oferta-val">$ 1.245.900</div>
+      </div>
+    </div>
+    <div class="oferta-card">
+      <div>
+        <div class="oferta-dest">✈ Bogotá → Cancún</div>
+        <div class="oferta-info">Ida y vuelta · Cualquier aerolínea</div>
+      </div>
+      <div class="oferta-price">
+        <div class="oferta-desde">desde</div>
+        <div class="oferta-val">$ 1.089.500</div>
+      </div>
+    </div>
+    <div class="oferta-card">
+      <div>
+        <div class="oferta-dest">✈ Bogotá → Madrid</div>
+        <div class="oferta-info">Ida y vuelta · Cualquier aerolínea</div>
+      </div>
+      <div class="oferta-price">
+        <div class="oferta-desde">desde</div>
+        <div class="oferta-val">$ 2.340.000</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h5>Despegar</h5>
+      <a href="#">Quiénes somos</a>
+      <a href="#">Prensa</a>
+      <a href="#">Trabaja con nosotros</a>
+      <a href="#">Afiliados</a>
+      <a href="#">Blog de viajes</a>
+    </div>
+    <div class="footer-col">
+      <h5>Ayuda</h5>
+      <a href="#">Centro de ayuda</a>
+      <a href="#">Mi reserva</a>
+      <a href="#">Cambios y cancelaciones</a>
+      <a href="#">Reclamos</a>
+      <a href="#">01 800 518 9330</a>
+    </div>
+    <div class="footer-col">
+      <h5>Productos</h5>
+      <a href="#">Vuelos baratos</a>
+      <a href="#">Hoteles</a>
+      <a href="#">Paquetes</a>
+      <a href="#">Alquiler de autos</a>
+      <a href="#">Actividades</a>
+      <a href="#">Circuitos</a>
+    </div>
+    <div class="footer-col">
+      <h5>Seguridad</h5>
+      <a href="#">Políticas de privacidad</a>
+      <a href="#">Términos y condiciones</a>
+      <a href="#">Buenas prácticas</a>
+      <a href="#">Vigilado SuperFinanciera</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Despegar.com.co · Todos los derechos reservados
+  </div>
+</footer>
+
+<script>
+function swapCities() {
+  const o = document.getElementById('origen');
+  const d = document.getElementById('destino');
+  [o.value, d.value] = [d.value, o.value];
+}
+
+function setTab(el, section) {
+  document.querySelectorAll('.tab-opt').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('nacionales').style.display = section === 'nacionales' ? '' : 'none';
+  document.getElementById('internacionales').style.display = section === 'internacionales' ? '' : 'none';
+}
+
+function buscar() {
+  const o = document.getElementById('origen').value.trim();
+  const d = document.getElementById('destino').value.trim();
+  if (!o || !d) { alert('Por favor ingresa origen y destino.'); return; }
+  alert(`Buscando vuelos de ${o} a ${d}...`);
+}
+
+// Fechas default
+const hoy = new Date();
+const ida = new Date(hoy); ida.setDate(hoy.getDate() + 7);
+const vuelta = new Date(hoy); vuelta.setDate(hoy.getDate() + 14);
+const fmt = d => d.toISOString().split('T')[0];
+document.getElementById('fechaIda').value = fmt(ida);
+document.getElementById('fechaVuelta').value = fmt(vuelta);
+</script>
+</body>
+</html>
